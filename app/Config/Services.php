@@ -1,7 +1,7 @@
 <?php
-
 namespace Config;
 
+use App\Modules\Auth\Services\AuthService;
 use CodeIgniter\Config\BaseService;
 
 /**
@@ -19,14 +19,29 @@ use CodeIgniter\Config\BaseService;
  */
 class Services extends BaseService
 {
-    /*
-     * public static function example($getShared = true)
-     * {
-     *     if ($getShared) {
-     *         return static::getSharedInstance('example');
-     *     }
-     *
-     *     return new \CodeIgniter\Example();
-     * }
-     */
+    public static function auth($getShared = true): AuthService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('auth');
+        }
+
+        return new AuthService();
+    }
+}
+
+// --------------------------------------------------------------------
+// OPTIONAL: Auto-load module service definitions (if you want HMVC auto-register)
+// --------------------------------------------------------------------
+$modulesPath = APPPATH . 'Modules/';
+$modules     = scandir($modulesPath);
+
+foreach ($modules as $module) {
+    if ($module === '.' || $module === '..') {
+        continue;
+    }
+
+    $servicePath = $modulesPath . $module . '/Config/Services.php';
+    if (file_exists($servicePath)) {
+        require_once $servicePath;
+    }
 }
