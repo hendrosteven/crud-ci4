@@ -4,6 +4,7 @@ namespace App\Modules\Post\Controllers;
 use App\Controllers\BaseController;
 use App\Modules\Post\Factories\PostFactory;
 use App\Modules\Post\Models\PostModel;
+use CodeIgniter\Events\Events;
 
 class Post extends BaseController
 {
@@ -40,6 +41,14 @@ class Post extends BaseController
             $this->request->getPost(),
             session()->get('user')['id']
         );
+
+        // Trigger the postCreated event
+        Events::trigger('postCreated', [
+            'title'   => $this->request->getPost('title'),
+            'content' => $this->request->getPost('content'),
+            'user_id' => session()->get('user')['id'],
+        ]);
+
         return redirect()->to('/posts');
     }
 

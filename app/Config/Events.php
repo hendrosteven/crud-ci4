@@ -1,7 +1,7 @@
 <?php
-
 namespace Config;
 
+use App\Modules\Post\Listeners\PostCreatedListener;
 use CodeIgniter\Events\Events;
 use CodeIgniter\Exceptions\FrameworkException;
 use CodeIgniter\HotReloader\HotReloader;
@@ -33,7 +33,7 @@ Events::on('pre_system', static function (): void {
             ob_end_flush();
         }
 
-        ob_start(static fn ($buffer) => $buffer);
+        ob_start(static fn($buffer) => $buffer);
     }
 
     /*
@@ -53,3 +53,5 @@ Events::on('pre_system', static function (): void {
         }
     }
 });
+
+Events::on('postCreated', [PostCreatedListener::class, 'handle']);
