@@ -2,6 +2,7 @@
 namespace App\Modules\Post\Controllers;
 
 use App\Controllers\BaseController;
+use App\Modules\Post\Factories\PostFactory;
 use App\Modules\Post\Models\PostModel;
 
 class Post extends BaseController
@@ -28,13 +29,17 @@ class Post extends BaseController
             return redirect()->to('/login');
         }
 
-        $postModel = new PostModel();
-        $postModel->save([
-            'title'   => $this->request->getPost('title'),
-            'content' => $this->request->getPost('content'),
-            'user_id' => session()->get('user')['id'],
-        ]);
+        // $postModel = new PostModel();
+        // $postModel->save([
+        //     'title'   => $this->request->getPost('title'),
+        //     'content' => $this->request->getPost('content'),
+        //     'user_id' => session()->get('user')['id'],
+        // ]);
 
+        PostFactory::create(
+            $this->request->getPost(),
+            session()->get('user')['id']
+        );
         return redirect()->to('/posts');
     }
 
