@@ -58,8 +58,14 @@ class Post extends BaseController
             return redirect()->to('/login');
         }
 
-        $postModel    = new PostModel();
-        $data['post'] = $postModel->find($id);
+        $postModel = new PostModel();
+        $post      = $postModel->find($id);
+
+        // echo $post->title;
+        // echo $post->getSummary();
+        // echo $post->created_at->format('Y-m-d H:i:s');
+
+        $data['post'] = $post;
         return view('App\Modules\Post\Views\edit', $data);
     }
 

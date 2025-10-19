@@ -8,11 +8,11 @@
 <ul>
 <?php foreach ($posts as $p): ?>
   <li>
-    <b><?php echo $p['title']?></b><br>
-    <?php echo $p['content']?><br>
+    <b><?php echo $p->title ?></b><br>
+    <?php echo $p->content ?><br>
     <?php if (session()->get('user')): ?>
-      <a href="/posts/edit/<?php echo $p['id']?>">Edit</a> |
-      <a href="/posts/delete/<?php echo $p['id']?>">Delete</a>
+      <a href="/posts/edit/<?php echo $p->id ?>">Edit</a> |
+      <a href="/posts/delete/<?php echo $p->id ?>">Delete</a>
     <?php endif; ?>
   </li>
 <?php endforeach; ?>

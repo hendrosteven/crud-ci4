@@ -1,6 +1,7 @@
 <?php
 namespace App\Modules\Post\Factories;
 
+use App\Modules\Post\Entities\PostEntity;
 use App\Modules\Post\Models\PostModel;
 
 class PostFactory
@@ -17,6 +18,11 @@ class PostFactory
     public static function create(array $data, int $userId)
     {
         $model = new PostModel();
-        return $model->insert(self::make($data, $userId));
+        $post  = new PostEntity([
+            'title'   => trim($data['title']),
+            'content' => trim($data['content']),
+            'user_id' => $userId,
+        ]);
+        return $model->save($post);
     }
 }
