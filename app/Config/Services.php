@@ -1,6 +1,7 @@
 <?php
 namespace Config;
 
+use App\Modules\Auth\Models\UserModel;
 use App\Modules\Auth\Services\AuthService;
 use CodeIgniter\Config\BaseService;
 
@@ -25,7 +26,7 @@ class Services extends BaseService
             return static::getSharedInstance('auth');
         }
 
-        return new AuthService();
+        return new AuthService(new UserMOdel());
     }
 }
 

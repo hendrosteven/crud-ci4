@@ -7,9 +7,10 @@ class AuthService
 {
     protected UserModel $userModel;
 
-    public function __construct()
+    public function __construct(UserModel $userModel)
     {
-        $this->userModel = new UserModel();
+        // $this->userModel = new UserModel();
+        $this->userModel = $userModel;
     }
 
     public function register(string $username, string $email, string $password): bool
