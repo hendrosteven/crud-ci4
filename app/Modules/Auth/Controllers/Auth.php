@@ -1,13 +1,14 @@
 <?php
-namespace App\Controllers;
+namespace App\Modules\Auth\Controllers;
 
-use App\Models\UserModel;
+use App\Controllers\BaseController;
+use App\Modules\Auth\Models\UserModel;
 
 class Auth extends BaseController
 {
     public function register()
     {
-        return view('auth/register');
+        return view('App\Modules\Auth\Views\register');
     }
 
     public function storeRegister()
@@ -23,7 +24,7 @@ class Auth extends BaseController
 
     public function login()
     {
-        return view('auth/login');
+        return view('App\Modules\Auth\Views\login');
     }
 
     public function storeLogin()

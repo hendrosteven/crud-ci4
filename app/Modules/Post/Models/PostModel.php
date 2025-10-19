@@ -1,5 +1,5 @@
 <?php
-namespace App\Models;
+namespace App\Modules\Post\Models;
 
 use CodeIgniter\Model;
 

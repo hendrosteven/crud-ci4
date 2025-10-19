@@ -1,7 +1,8 @@
 <?php
-namespace App\Controllers;
+namespace App\Modules\Post\Controllers;
 
-use App\Models\PostModel;
+use App\Controllers\BaseController;
+use App\Modules\Post\Models\PostModel;
 
 class Post extends BaseController
 {
@@ -9,7 +10,7 @@ class Post extends BaseController
     {
         $postModel     = new PostModel();
         $data['posts'] = $postModel->findAll();
-        return view('posts/index', $data);
+        return view('App\Modules\Post\Views\index', $data);
     }
 
     public function create()
@@ -18,7 +19,7 @@ class Post extends BaseController
             return redirect()->to('/login');
         }
 
-        return view('posts/create');
+        return view('App\Modules\Post\Views\create');
     }
 
     public function store()
@@ -45,7 +46,7 @@ class Post extends BaseController
 
         $postModel    = new PostModel();
         $data['post'] = $postModel->find($id);
-        return view('posts/edit', $data);
+        return view('App\Modules\Post\Views\edit', $data);
     }
 
     public function update($id)
